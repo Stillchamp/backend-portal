@@ -1,11 +1,12 @@
 {
-  "$schema": "https://railway.com/railway.schema.json",
-  "build": {
-    "builder": "PHP",
-    "rootDirectory": "backend",
-    "php": "8.3",
-    "buildCommand": "composer install --no-dev --optimize-autoloader && php artisan key:generate"
-  },
+  "language": "php",
+  "root": "backend",
+  "build": [
+    "composer install --no-dev --optimize-autoloader",
+    "php artisan config:cache",
+    "php artisan route:cache"
+  ],
+  "start": "php artisan serve --host=0.0.0.0 --port=$PORT"
   "extensions": [
     "gd",
     "ctype",
